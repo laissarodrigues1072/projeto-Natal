@@ -1,72 +1,133 @@
-
-/* Título da galeria */
-.titulo {
-    text-align: center;
-    color: #145a32;
-    margin-top: 30px;
-    font-size: 25px;
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Texto abaixo do título */
-.introducao {
-    text-align: center;
-    margin-top: 28px;
-    margin-bottom: 50px;
-    font-size: 16px;
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f1e8;
+    color: #333;
 }
 
-/* Organização da galeria */
-.galeria {
+/* CABEÇALHO */
+header {
+    background-color: #165b33;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 6px solid #d4af37;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* MENU */
+nav {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 30px;
 }
 
-/* Cards das fotos */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.titulo {
+    color: #b22222;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.introducao {
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+/* GALERIA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* CARDS DAS FOTOS */
 .foto-card {
     background-color: white;
-    width: 282px;
     padding: 15px;
     border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 2px 8px #ccc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
 }
 
-/* Imagens */
+.foto-card:hover {
+    transform: scale(1.05);
+}
+
 .foto-card img {
-    width: 100%;
-    height: 200px;
+    width: 50%;
+    height: 220px;
     object-fit: cover;
-    border-radius: 9px;
+    border-radius: 8px;
 }
 
-/* Legendas */
 .foto-card figcaption {
-    color: #b30000;
+    color: #165b33;
+    font-size: 18px;
     font-weight: bold;
     margin-top: 12px;
-    margin-bottom: 3px;
 }
 
-/* Efeito ao passar o mouse */
-.foto-card:hover {
-    transform: scale(1.02);
+/* RODAPÉ */
+footer {
+    background-color: #165b33;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
 }
 
-/* Ajuste para celular */
-@media (max-width: 600px) {
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
 
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
     .galeria {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .foto-card {
-        width: 100%;
-        max-width: 320px;
+    header h1 {
+        font-size: 26px;
     }
-
 }
 
+@media (max-width: 500px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

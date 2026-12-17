@@ -15,8 +15,6 @@ body {
 
 .cartao-formulario {
     background-color: #ffffff;
-    border: none;
-    border-top: none;
     border-radius: 12px;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
     max-width: 630px;
@@ -26,6 +24,15 @@ body {
 
 h1, h2 {
     color: #166534;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.instrucao {
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin-top: 0;
+    margin-bottom: 20px;
 }
 
 label {
@@ -42,8 +49,9 @@ input {
     border: 1px solid #d1d5db;
     border-radius: 7px;
     font-size: 0.95rem;
-    margin-bottom: 9px;
+    margin-bottom: 12px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus {
@@ -56,78 +64,80 @@ input[readonly] {
     color: #475569;
     cursor: not-allowed;
 }
-
+/* Alinhamento perfeito entre o input de CEP e o botão Buscar */
 .linha-busca {
     display: flex;
+    align-items: stretch;
     gap: 10px;
-    margin-bottom: 3px;
+    margin-bottom: 12px;
 }
-
+.linha-busca input {
+    margin-bottom: 0; 
+}
 .linha-dupla {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
-
 .linha-dupla > div {
     flex: 1;
     min-width: 0;
 }
-
 #botao-buscar {
-    padding: 10px 18px;
+    padding: 0 20px;
     background: linear-gradient(to right, #b91c1c, #ef4444);
     color: #fff;
     border: none;
     border-radius: 7px;
     font-weight: bold;
+    font-size: 0.95rem;
     cursor: pointer;
     transition: 0.3s;
+    white-space: nowrap;
 }
-
 #botao-buscar:hover {
     background: linear-gradient(to right, #991b1b, #b91c1c);
 }
-
 .botao-sucesso {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
+    margin-top: 6px;
     background: linear-gradient(to right, #15803d, #16a34a);
     color: #fff;
     border: none;
     border-radius: 7px;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
-
 .botao-sucesso:hover {
     background: #166534;
 }
-
+.mensagem {
+    display: block;
+    font-size: 0.85rem;
+}
+.mensagem:not(:empty) {
+    margin-top: -6px;
+    margin-bottom: 12px;
+}
 .mensagem.erro {
     color: #dc2626;
     font-weight: bold;
-    font-size: 0.85rem;
-    margin-bottom: 8px;
 }
-
 .mensagem.carregando {
     color: #15803d;
-    font-size: 0.85rem;
-    margin-bottom: 8px;
+    font-weight: bold;
 }
-
 @media (max-width: 500px) {
     .cartao-formulario {
         padding: 18px;
     }
-
     .linha-dupla {
         flex-direction: column;
         gap: 0;
     }
-
     .linha-busca {
-        gap: 5px;
+        gap: 6px;
     }
 }

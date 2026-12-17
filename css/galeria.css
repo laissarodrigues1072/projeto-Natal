@@ -1,0 +1,133 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f1e8;
+    color: #333;
+}
+
+/* CABEÇALHO */
+header {
+    background-color: #165b33;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 6px solid #d4af37;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* MENU */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.titulo {
+    color: #b22222;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.introducao {
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+/* GALERIA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* CARDS DAS FOTOS */
+.foto-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.foto-card:hover {
+    transform: scale(1.05);
+}
+
+.foto-card img {
+    width: 50%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.foto-card figcaption {
+    color: #165b33;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* RODAPÉ */
+footer {
+    background-color: #165b33;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 500px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
